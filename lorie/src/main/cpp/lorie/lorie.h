@@ -29,6 +29,8 @@ extern "C" {
 struct lorie_shared_server_state;
 
 void lorieConfigureNotify(int width, int height, int framerate, size_t name_size, char* name);
+int lorieRefreshRate(void);
+void lorieSetRefreshRate(int hz);
 void lorieSetStylusEnabled(Bool enabled);
 void lorieSyncLockKeysState(uint8_t state);
 void lorieWakeServer(void);

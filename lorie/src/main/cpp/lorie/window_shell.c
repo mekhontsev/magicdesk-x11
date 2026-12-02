@@ -59,7 +59,7 @@ void lorieShellConfigure(uint32_t id, int width, int height) {
     }
     owner = id;
     dirty = TRUE;
-    lorieConfigureNotify(width, height, 60, 0, NULL);
+    lorieConfigureNotify(width, height, lorieRefreshRate(), 0, NULL);
     state(id, TRUE);
 }
 static void publish(WindowPtr window) {

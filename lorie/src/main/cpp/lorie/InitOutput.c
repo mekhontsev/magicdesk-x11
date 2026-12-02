@@ -696,6 +696,18 @@ static Bool lorieScreenInit(ScreenPtr pScreen, unused int argc, unused char **ar
     return TRUE;
 }                               /* end lorieScreenInit */
 
+static int hostRefreshRate = 60;
+
+/** The host display's refresh rate, used for every mode this server reports. */
+int lorieRefreshRate(void) { return hostRefreshRate; }
+
+void lorieSetRefreshRate(int hz) {
+    if (hz < 24 || hz > 240 || hz == hostRefreshRate) return;
+    hostRefreshRate = hz;
+    if (pScreenPtr && pScreenPtr->width && pScreenPtr->height)
+        lorieConfigureNotify(pScreenPtr->width, pScreenPtr->height, hz, 0, NULL);
+}
+
 void lorieConfigureNotify(int width, int height, int framerate, size_t name_size, char* name) {
     ScreenPtr pScreen = pScreenPtr;
     RROutputPtr output = RRFirstOutput(pScreen);

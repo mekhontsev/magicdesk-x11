@@ -93,6 +93,9 @@ void lorieCloseWindow(LorieConnection* c, uint32_t window, bool force) {
     send(c, LORIE_OUTPUT_CLOSE, 0, window, 0, 0, 0, force);
 }
 void lorieSetScreenDpi(LorieConnection* c, int dpi) { send(c, LORIE_OUTPUT_DPI, 0, 0, dpi); }
+void lorieSetScreenRefresh(LorieConnection* c, int hz) {
+    if (hz >= 24 && hz <= 240) send(c, LORIE_OUTPUT_REFRESH, 0, 0, hz);
+}
 void lorieSetScreenColorScheme(LorieConnection* c, int scheme) {
     if (scheme >= 0 && scheme <= 2) send(c, LORIE_OUTPUT_COLOR_SCHEME, 0, 0, scheme);
 }
