@@ -215,6 +215,7 @@ void lorieOutputCommand(const lorieEvent* event) {
         return;
     }
     if (event->output.operation == LORIE_OUTPUT_DPI) { lorieSetDpi(event->output.x); return; }
+    if (event->output.operation == LORIE_OUTPUT_REFRESH) { lorieSetRefreshRate(event->output.x); return; }
     if (event->output.operation == LORIE_OUTPUT_COLOR_SCHEME) { lorieSetColorScheme(event->output.x); return; }
     if (event->output.operation == LORIE_OUTPUT_CLOSE) {
         lorieWindowClose(event->output.window, event->output.down);
@@ -388,7 +389,7 @@ void loriePrepareOutputs(void) {
         if (output->window && dixLookupWindow(&window, output->window,
                 serverClient, DixWriteAccess) != Success) continue;
         if (!output->window) {
-            if (resize) lorieConfigureNotify(output->width, output->height, 60, 0, NULL);
+            if (resize) lorieConfigureNotify(output->width, output->height, lorieRefreshRate(), 0, NULL);
         } else {
             // The size owner proposes its Surface size; the X client keeps its
             // declared limits. Rendering and input aspect-fit the resulting canvas.
@@ -414,7 +415,7 @@ void loriePrepareOutputs(void) {
             int screenWidth = max(pScreenPtr->width, placement.right);
             int screenHeight = max(pScreenPtr->height, placement.bottom);
             if (screenWidth != pScreenPtr->width || screenHeight != pScreenPtr->height)
-                lorieConfigureNotify(screenWidth, screenHeight, 60, 0, NULL);
+                lorieConfigureNotify(screenWidth, screenHeight, lorieRefreshRate(), 0, NULL);
         }
     }
 }
